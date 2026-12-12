@@ -1,0 +1,62 @@
+---
+import Page from '../layouts/Page.astro';
+import Portrait from '../components/Portrait.astro';
+import Skills from '../components/Skills.astro';
+import WorkList from '../components/WorkList.astro';
+import Artwork from '../components/Artwork.astro';
+import Icon from '../components/Icon.astro';
+import { profile, forms } from '../data/portfolio';
+import '../styles/home.css';
+---
+<Page title="Marketing portfolio" description={profile.name + ', marketing student at ' + profile.education.institution + '. Explore academic topics, customer service experience and career plans.'} page="home">
+  <section class="hero frame" data-art={forms[0].art} aria-label="Introduction">
+    <div class="hero-copy">
+      <a class="signature" href="/about/"><Portrait small/><span>{profile.name}</span></a>
+      <h1>The human<br/><em>signal<span>.</span></em></h1>
+      <p class="hero-intro">Marketing student at {profile.education.institution} and aspiring {profile.ambition}.</p>
+      <div class="actions">
+        <a class="button" href="/work/">Explore work <Icon size={19}/></a>
+        <a class="text-link" href="/cv/">View CV <Icon size={17}/></a>
+      </div>
+    </div>
+    <div class="optics" role="group" aria-label="Optical studies">
+      <div class="field">
+        <div class="float">
+          <div class="optic"><Artwork art="signal" alt={forms[0].description} sizes="(max-width: 700px) 74vw, 50vw" priority /></div>
+          {forms.slice(1).map((f)=><template data-form={f.art}><Artwork art={f.art} alt={f.description} sizes="(max-width: 700px) 74vw, 50vw"/></template>)}
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <p aria-live="polite" aria-atomic="true">{forms.map((form,i)=><span hidden={i!==0} data-label={form.art}><small>0{i+1} <b>/</b> 03</small>{form.label}</span>)}</p>
+        <button class="circle" aria-label="Previous sculpture"><Icon name="left"/></button>
+        <button class="circle" aria-label="Next sculpture"><Icon name="right"/></button>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#perspective"><Icon name="down" size={19}/> Scroll to explore</a>
+  </section>
+  <section class="frame paper space perspective" id="perspective" tabindex="-1">
+    <p class="eyebrow">Perspective</p>
+    <div>
+      <h2>Why do we choose <em>one brand</em> over another?</h2>
+      <p>{profile.positioning}</p>
+      <a class="text-link" href="/about/">About me <Icon size={18}/></a>
+    </div>
+  </section>
+  <section aria-label="Selected work">
+    <div class="frame section-title">
+      <h2>Selected <em>work.</em></h2>
+      <a class="text-link" href="/work/">All topics <Icon size={17}/></a>
+    </div>
+    <WorkList />
+  </section>
+  <Skills/>
+  <section class="person frame space">
+    <Portrait/>
+    <div>
+      <p class="eyebrow">Career direction</p>
+      <h2>From retail to <em>digital marketing.</em></h2>
+      <p>Alongside my degree, I’m developing my interest in social content and digital advertising. My aim is to join a marketing team as a {profile.ambition} or {profile.alternateRole}.</p>
+      <div class="actions"><a class="text-link" href="/development/">Development plan <Icon size={16}/></a><a class="text-link" href="/cv/">View CV <Icon size={16}/></a></div>
+    </div>
+  </section>
+</Page>

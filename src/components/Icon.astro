@@ -1,0 +1,19 @@
+---
+const paths = {
+  upRight: 'M5 19 19 5M5 5h14v14',
+  right: 'M3 12h18m-8-8 8 8-8 8',
+  left: 'M21 12H3m8-8-8 8 8 8',
+  down: 'M12 2v20m-7-7 7 7 7-7',
+  up: 'M12 22V2m-7 7 7-7 7 7',
+  message: 'M3 4H21V17H10L5 21V17H3ZM7 9h10M7 12h6',
+  people: 'M10 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM2 21a8 8 0 0 1 16 0M17 4a4 4 0 0 1 0 8m1 3a7 7 0 0 1 4 6',
+  solution: 'M8 17c0-3-3-4-3-8a7 7 0 1 1 14 0c0 4-3 5-3 8Zm2 4h4m-2-4v-6l-2-2m2 2 2-2',
+  adapt: 'M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6',
+  print: 'M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6ZM18 11h1',
+  menu: 'M2 9h20M2 15h20',
+  close: 'M4 4l16 16M4 20 20 4',
+};
+interface Props { name?: keyof typeof paths; size?: number }
+const {name = 'upRight', size = 20} = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

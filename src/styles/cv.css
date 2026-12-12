@@ -1,0 +1,129 @@
+.cv-wrap {
+  margin: clamp(46px, 6vw, 100px) auto var(--space);
+  max-width: calc(1030px + var(--gutter) * 2);
+}
+.cv-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.cv-tools .eyebrow {
+  margin: 0;
+}
+.sheet {
+  padding: clamp(24px, 6vw, 90px);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+.sheet h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+}
+.position {
+  margin: 0.85em 0 2em;
+  color: var(--rust);
+  font-size: 1.21em;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.sheet section {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 1em;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.5em;
+}
+.sheet section:last-child {
+  padding-bottom: 0;
+}
+.sheet h2,
+.sheet h3 {
+  font-size: 1em;
+  line-height: 1.5;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+.sheet h2 {
+  color: var(--rust);
+}
+.sheet p + p,
+.sheet h3 + p {
+  margin-top: 0.45em;
+}
+.sheet ul {
+  list-style: none;
+  padding: 0;
+}
+.sheet li + li {
+  margin-top: 0.75em;
+}
+.sheet a {
+  text-decoration: underline;
+  text-decoration-color: #90877d;
+  text-underline-offset: 0.2em;
+}
+.sheet a:hover {
+  color: var(--rust);
+}
+.sheet svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+@media screen and (max-width: 700px) {
+  .sheet section {
+    grid-template-columns: 1fr;
+    gap: 0.65em;
+  }
+  .sheet h2 {
+    font-size: 1.2em;
+  }
+  .cv-wrap {
+    padding-inline: 3.5vw;
+  }
+  .cv-tools {
+    padding-inline: 2vw;
+  }
+  .sheet li a {
+    display: block;
+    padding-block: 6px;
+  }
+}
+@page {
+  size: A4;
+  margin: 16mm;
+}
+@media print {
+  html,
+  .cv,
+  .sheet {
+    background: white;
+    color: #111;
+  }
+  .cv :is(.skip, header, footer, .cv-tools, svg) {
+    display: none !important;
+  }
+  .cv-wrap,
+  .sheet {
+    margin: 0;
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    font-size: 11pt;
+  }
+  .sheet h1 {
+    font-size: 30pt;
+  }
+  .sheet h2,
+  .position {
+    color: #222;
+  }
+  .sheet section {
+    padding-block: 13pt;
+    break-inside: avoid;
+  }
+  .sheet a {
+    text-decoration: none;
+  }
+}

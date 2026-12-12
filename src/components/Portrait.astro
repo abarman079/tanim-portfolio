@@ -1,0 +1,16 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { profile } from '../data/portfolio';
+interface Props { small?: boolean }
+const { small = false } = Astro.props;
+const file = 'portrait-' + (small ? 120 : 472) + '.webp';
+// Local review material is deliberately outside public and the module graph.
+const path = 'src/private/' + file;
+const local = import.meta.env.DEV && existsSync(path);
+const src = local ? 'data:image/webp;base64,' + readFileSync(path).toString('base64') :
+  existsSync('public/approved/' + file) ? '/approved/' + file : undefined;
+---
+<span class:list={['portrait', { small }]}>
+  {src ? <img width="472" height="591" src={src} loading={small ? 'eager' : 'lazy'} alt={small ? '' : 'Portrait of ' + profile.name} /> :
+    <img class="monogram" width="44" height="40" src="/mark.svg" alt="" />}
+</span>

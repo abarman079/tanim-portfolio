@@ -1,0 +1,22 @@
+---
+import { projects } from '../data/portfolio';
+import Artwork from './Artwork.astro';
+import Icon from './Icon.astro';
+---
+<div class="work-list">
+  {projects.map((p,i) => <article data-art={p.art} class="piece">
+    <a class="frame piece-link" href={'/work/' + p.slug + '/'}>
+      <div class="piece-copy">
+        <p class="eyebrow">Academic topic <span>0{i+1} / 03</span></p>
+        <h2>{p.short}</h2>
+        {p.title !== p.short && <p class="full-title">{p.title}</p>}
+        <p class="summary">{p.summary}</p>
+        <span class="text-link">Explore topic <Icon size={17}/></span>
+      </div>
+      <div class="piece-visual">
+        <div class="parallax"><Artwork art={p.art} /></div>
+        <span>{p.discipline}</span>
+      </div>
+    </a>
+  </article>)}
+</div>

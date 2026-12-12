@@ -1,0 +1,39 @@
+---
+import Page from '../../layouts/Page.astro';
+import { projects, profile } from '../../data/portfolio';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Icon from '../../components/Icon.astro';
+import Artwork from '../../components/Artwork.astro';
+export const getStaticPaths = (() => projects.map((project,index)=>({
+  params: {slug:project.slug}, props: { project, index }
+}))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project: p, index } = Astro.props;
+const next = projects[(index+1)%projects.length];
+const evidence = p.evidence?.status === 'verified' ? p.evidence : undefined;
+---
+<Page title={p.short} description={p.summary}>
+  <section class="frame topic" data-art={p.art}>
+    <div>
+      <a href="/work/" class="back"><Icon name="left" size={18}/> All work</a>
+      <p class="eyebrow">Academic {evidence ? 'project' : 'topic'} <span>0{index+1} / 03</span></p>
+      <h1>{p.short}<em>.</em></h1>
+      {p.short!==p.title && <p class="subtitle">{p.title}</p>}
+    </div>
+    <div class="topic-art"><Artwork art={p.art} priority /></div>
+  </section>
+  <section class="frame space paper ledger">
+    <div><p class="eyebrow">{p.discipline}</p><h2>{p.question}</h2></div>
+    <div>
+      <article><h3>Overview</h3><p>{p.summary}</p></article>
+      <article><h3>Context</h3><p>{evidence?.context ?? profile.education.course}</p>{!evidence && <p>{profile.education.institution}</p>}</article>
+      <article><h3>Key concepts</h3><p>{p.concepts.join(' · ')}</p></article>
+      {evidence ? <>
+        {Object.entries({'Purpose':evidence.purpose,'My contribution':evidence.role,'Approach':evidence.approach,'Outcomes':evidence.outcome,'Skills in practice':evidence.skills.join(' · '),'What I learnt':evidence.reflection}).map(([label,text])=><article><h3>{label}</h3><p>{text}</p></article>)}
+        {evidence.visuals.map(image=><figure><img src={image.src} alt={image.alt} loading="lazy"/><figcaption>{image.credit}</figcaption></figure>)}
+      </> : <p class="note">This introduction covers the topic only. The illustration is portfolio artwork. Coursework, findings and personal reflections are not included.</p>}
+      {p.note && <p class="note">{p.note}</p>}
+    </div>
+  </section>
+  <a class="frame next" href={'/work/'+next.slug+'/'}><span class="eyebrow">Next project</span><strong>{next.short} <Icon size={36}/></strong></a>
+</Page>

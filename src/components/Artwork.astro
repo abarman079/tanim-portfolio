@@ -1,0 +1,8 @@
+---
+import type { Artwork } from '../data/portfolio';
+interface Props { art: Artwork; priority?: boolean; sizes?: string; alt?: string }
+const {art, priority = false, sizes = '(max-width: 720px) 92vw, 45vw', alt = ''} = Astro.props;
+const path = '/art/' + art;
+---
+<img class="sculpture" src={path + '-896.webp'} srcset={[480,640,896,1440].map(w=>path+'-'+w+'.webp '+w+'w').join(', ')}
+  sizes={sizes} width="1440" height="1440" alt={alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} />

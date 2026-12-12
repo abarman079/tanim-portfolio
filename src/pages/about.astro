@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import Portrait from '../components/Portrait.astro';
+import Skills from '../components/Skills.astro';
+import Icon from '../components/Icon.astro';
+import { profile as p } from '../data/portfolio';
+---
+<Page title="About me" description={'Meet '+p.name+' and explore the links between retail customer service, marketing studies and an interest in consumer behaviour.'} page="about">
+  <section class="frame bio">
+    <div>
+      <p class="eyebrow">About me</p>
+      <h1>{p.name.split(' ').slice(0,2).join(' ')}<br/>{p.name.split(' ').slice(2,-1).join(' ')} <em>{p.brand}.</em></h1>
+      <p class="lead">Marketing student at {p.education.institution} and aspiring {p.ambition}.</p>
+      <p>{p.positioning}</p>
+      <div class="actions"><a class="button" href="/work/">Explore work <Icon size={18}/></a><a class="text-link" href="/cv/">View CV <Icon size={18}/></a></div>
+    </div>
+    <Portrait/>
+  </section>
+  <section class="frame space ledger">
+    <h2>Background <br/>&amp; <em>interests.</em></h2>
+    <div>
+      <article><h3>Education</h3><p>{p.education.course}</p><p>{p.education.institution} · In progress</p></article>
+      <article><h3>{p.experience.title}</h3><p>{p.experience.summary}</p></article>
+      <article><h3>What matters to me</h3><p>{p.values}</p></article>
+      <article><h3>Marketing interests</h3><p>{p.interests.join(' · ')}</p></article>
+      <a class="text-link" href="/development/">My development plan <Icon size={17}/></a>
+    </div>
+  </section>
+  <Skills />
+</Page>

@@ -1,0 +1,52 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile, contacts } from '../data/portfolio';
+import '../styles/base.css';
+import '../styles/inside.css';
+interface Props { title: string; description: string; error?: boolean; page?: string }
+const {title, description, error, page} = Astro.props;
+const fullTitle = title + ' — ' + profile.name;
+const origin = Astro.site;
+const url = origin && !error ? new URL(Astro.url.pathname, origin) : undefined;
+const social = origin ? new URL('/preview.jpg', origin).href : '/preview.jpg';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', name: profile.name, url: origin?.href, sameAs: contacts.filter(c=>c.url.startsWith('https:')).map(c=>c.url), affiliation: { '@type': 'CollegeOrUniversity', name: profile.education.institution }},
+    { '@type': 'WebSite', name: profile.name + ' — Marketing portfolio', url: origin?.href, inLanguage: 'en-GB' }
+  ]
+};
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}/>
+    <meta name="robots" content={!error && __INDEXABLE__ ? 'index,follow' : 'noindex,nofollow'}/>
+    <meta name="theme-color" content="#101010" />
+    <meta property="og:title" content={fullTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="en_GB"/>
+    <meta property="og:image" content={social}/>
+    <meta property="og:image:alt" content={profile.brand + ' — Marketing portfolio, with a coral glass loop'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {url && <link rel="canonical" href={url}/>}
+    {url && <meta property="og:url" content={url}/>}
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
+    {!error && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')} />}
+  </head>
+  <body class={page}>
+    <a href="#main" class="skip">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/client';
+    </script>
+  </body>
+</html>

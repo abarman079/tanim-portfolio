@@ -1,0 +1,20 @@
+---
+import { navigation, profile } from '../data/portfolio';
+import Icon from './Icon.astro';
+const active = (href: string) => Astro.url.pathname === href ? 'page' : href === '/work/' && Astro.url.pathname.startsWith('/work/') ? 'location' : undefined;
+---
+<header class="mast frame" id="top">
+  <a class="brand" href="/" aria-label={profile.brand + ' home'}><img width="38" height="35" src="/mark.svg" alt="" />{profile.brand}</a>
+  <nav aria-label="Main" class="main-nav">
+    {navigation.slice(0,-1).map(({label,href})=><a aria-current={active(href)} href={href}>{label}</a>)}
+  </nav>
+  <a class="contact-link" href="/contact/" aria-current={active('/contact/')}>Contact <Icon size={17}/></a>
+  <button hidden class="menu-toggle" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false">Menu <Icon name="menu" size={24}/></button>
+  <dialog id="mobile-nav" aria-label="Navigation" data-lenis-prevent>
+    <div class="menu-top"><img src="/mark.svg" width="40" height="36" alt="" /><button class="close">Close <Icon name="close" size={24}/></button></div>
+    <nav aria-label="Mobile">
+      {navigation.concat({href:'/development/',label:'Development'}).map(({href,label})=>
+        <a href={href} aria-current={active(href)}>{label} <Icon size={28}/></a>)}
+    </nav>
+  </dialog>
+</header>

@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Artwork from '../components/Artwork.astro';
+import { profile, contacts } from '../data/portfolio';
+---
+<Page title="Contact" description={'Contact information and professional interests for '+ profile.name+', aspiring '+profile.ambition+'.'} page="contact">
+  <section class="frame reach">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s <em>connect.</em></h1>
+      <p class="lead">I’m interested in entry-level marketing roles and internships, particularly in social media, content and digital advertising.</p>
+      <h2>{profile.name}</h2>
+      {contacts.length ? <div class="actions">{contacts.map(c=><a class="text-link" href={c.url}>{c.label} <Icon size={18}/></a>)}</div> :
+        <><p>Professional contact details aren’t available here yet.</p><div class="actions"><a href="/cv/" class="text-link">View CV <Icon size={17}/></a><a href="/about/" class="text-link">About me <Icon size={17}/></a></div></>}
+    </div>
+    <div class="reach-art"><Artwork art="connection" priority /></div>
+  </section>
+</Page>

@@ -1,0 +1,14 @@
+---
+import { skills, learning } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+<section class="capabilities frame space paper">
+  <div>
+    <p class="eyebrow">In practice</p>
+    <h2>Skills from <em>retail.</em></h2>
+  </div>
+  <div class="skills">
+    {skills.map(({name, icon, text})=><div class="skill"><Icon name={icon} size={32}/><div><h3>{name}</h3><p>{text}</p></div></div>)}
+    <div class="building"><p class="eyebrow">In development</p><p>{learning.join(' · ')}</p></div>
+  </div>
+</section>

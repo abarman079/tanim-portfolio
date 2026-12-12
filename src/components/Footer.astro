@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { navigation, profile } from '../data/portfolio';
+const contact = Astro.url.pathname === '/contact/';
+---
+<footer class:list={['frame', { finale: !contact }]}>
+  {!contact && <div class="closing">
+    <p class="eyebrow">Contact</p>
+    <a href="/contact/">Let’s <em>connect.</em><Icon/></a>
+  </div>}
+  <div class="footline">
+    <span>© {new Date().getFullYear()} {profile.name}</span>
+    <nav aria-label="Footer">{[...navigation, {href:'/development/',label:'Development'}].map(({href,label})=><a href={href}>{label}</a>)}</nav>
+    <a class="top-link" href="#top">Back to top <Icon name="up" size={16}/></a>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import {profile as p, contacts, projects, skills, achievements, learning} from '../data/portfolio';
+import '../styles/cv.css';
+---
+<Page title="Curriculum vitae" description={p.name+' — CV covering current marketing studies, retail customer service, skills and academic topics.'} page="cv">
+  <div class="frame cv-wrap">
+    <div class="cv-tools"><p class="eyebrow">Curriculum vitae</p><button hidden class="button" data-print>Print CV <Icon name="print" size={19}/></button></div>
+    <article class="sheet paper">
+      <h1>{p.name}</h1>
+      <p class="position">Marketing student · Aspiring {p.ambition}</p>
+      {contacts.length>0 && <p>{contacts.map(c=><a href={c.url}>{c.url.startsWith('mailto:')?c.label:c.url} </a>)}</p>}
+      <section><h2>Profile</h2><p>{p.positioning}</p></section>
+      <section><h2>Education</h2><div><h3>{p.education.course}</h3><p>{p.education.institution} · {p.education.dates ?? 'In progress'}</p></div></section>
+      <section><h2>Experience</h2><div><h3>{[p.experience.title,p.experience.employer,p.experience.dates].filter(Boolean).join(' · ')}</h3><p>{p.experience.summary}</p></div></section>
+      <section><h2>Skills</h2><div><p>{skills.map(s=>s.name).join(' · ')}</p><p>Developing skills in {learning.map(s=>s.toLowerCase()).join(', ').replace(/, ([^,]+)$/, ' and $1')}.</p></div></section>
+      <section><h2>Academic topics</h2><ul>{projects.map(project=><li><a href={'/work/'+project.slug+'/'}>{project.title} <Icon size={14}/></a></li>)}</ul></section>
+      {achievements.length>0 && <section><h2>Achievements</h2><ul>{achievements.map(a=><li>{a.title} · {a.date}</li>)}</ul></section>}
+    </article>
+  </div>
+</Page>

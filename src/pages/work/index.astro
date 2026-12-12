@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import Artwork from '../../components/Artwork.astro';
+import { profile, samples, projects } from '../../data/portfolio';
+---
+<Page title="Academic work" description={'Academic topics in consumer behaviour, professional identity and integrated marketing communications at '+profile.education.institution+'.'}>
+  <div class="frame page-intro">
+    <p class="eyebrow">{profile.education.institution}</p>
+    <h1>Selected <em>work.</em></h1>
+    <p class="lead">Three topics from my marketing degree, from the choices people make to the messages brands put into the world.</p>
+  </div>
+  <section class="frame index-list" aria-label="Academic topics">
+    {projects.map((p,index)=><a href={'/work/'+p.slug+'/'}>
+      <div class="index-image"><Artwork art={p.art} priority={!index} sizes="(max-width: 700px) 20vw, 15vw" /></div>
+      <div>
+        <p class="eyebrow">0{index+1} &nbsp; / &nbsp; {p.discipline}</p>
+        <h2>{p.short}</h2>
+        <p class="summary">{p.summary}</p>
+      </div>
+      <span class="circle"><Icon size={21}/></span>
+    </a>)}
+  </section>
+  {samples.length>0 && <section class="frame space paper"><h2>Creative work</h2>{samples.map(s=><a class="text-link" href={s.url}>{s.title}</a>)}</section>}
+</Page>

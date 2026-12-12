@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+---
+<Page title="Page not found" description="This page isn’t available. Return to the portfolio or explore academic work." error>
+  <div class="frame page-intro">
+    <p class="eyebrow">Error 404</p><h1>Page <em>not found.</em></h1>
+    <div class="actions"><a class="button" href="/">Back home <Icon/></a><a class="text-link" href="/work/">Explore work <Icon size={17}/></a></div>
+  </div>
+</Page>

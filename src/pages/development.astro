@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { achievements, milestones, profile, learning } from '../data/portfolio';
+---
+<Page title="Professional development" description={'Current marketing studies, skills in development and a proposed six-month professional plan for '+profile.name+'.'}>
+  <section class="frame page-intro">
+    <p class="eyebrow">Professional development</p>
+    <h1>Looking <em>ahead.</em></h1>
+    <p class="lead">I’m working towards a first role as a {profile.ambition} or {profile.alternateRole}.</p>
+  </section>
+  <section class="frame paper space ledger">
+    <h2>So <em>far.</em></h2>
+    <div>
+      <article><h3>University study</h3><p>My studies at {profile.education.institution} cover marketing principles, advertising, consumer behaviour and digital marketing.</p></article>
+      <article><h3>Customer service</h3><p>{profile.experience.summary}</p></article>
+      <article><h3>Skills in development</h3><p>{learning.join(' · ')}</p></article>
+      {achievements.map(a=><article><h3>{a.title}</h3><p>{a.date}</p></article>)}
+      <a href="/cv/" class="text-link">View CV <Icon size={18}/></a>
+    </div>
+  </section>
+  <section class="frame space ledger">
+    <div><p class="eyebrow">Proposed goals</p><h2>The next <br/><em>six months.</em></h2></div>
+    <div>{milestones.filter(m=>m.status==='proposed').map(m=><article><h3>{m.when}</h3><p>{m.text}</p></article>)}</div>
+  </section>
+</Page>
