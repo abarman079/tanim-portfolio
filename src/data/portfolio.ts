@@ -44,7 +44,11 @@ export const profile: Profile = {
     'Consumer behaviour',
     'Brand communication',
   ],
-  links: [],
+  email: {
+  address: 'shikdartanim3@gmail.com',
+  status: 'verified',
+},
+links: [],
   achievements: [],
   samples: [],
 };
